@@ -1,0 +1,54 @@
+Initial Beam: S = (0, 0), G = (4, 3)
+
+--- Iteration 1 ---
+Candidate Successors:
+  State (0, 1): Path=[(0, 0), (0, 1)], Cost=1, h=6, f=7
+Selected Beam States (k=2): [(0, 1)]
+
+--- Iteration 2 ---
+Candidate Successors:
+  State (1, 1): Path=[(0, 0), (0, 1), (1, 1)], Cost=2, h=5, f=7
+Selected Beam States (k=2): [(1, 1)]
+
+--- Iteration 3 ---
+Candidate Successors:
+  State (1, 2): Path=[(0, 0), (0, 1), (1, 1), (1, 2)], Cost=3, h=4, f=7
+  State (2, 1): Path=[(0, 0), (0, 1), (1, 1), (2, 1)], Cost=5, h=4, f=9
+Selected Beam States (k=2): [(1, 2), (2, 1)]
+
+--- Iteration 4 ---
+Candidate Successors:
+  State (2, 2): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2)], Cost=4, h=3, f=7
+  State (1, 3): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (1, 3)], Cost=6, h=3, f=9
+  State (2, 0): Path=[(0, 0), (0, 1), (1, 1), (2, 1), (2, 0)], Cost=6, h=5, f=11
+Selected Beam States (k=2): [(2, 2), (1, 3)]
+
+--- Iteration 5 ---
+Candidate Successors:
+  State (3, 2): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (3, 2)], Cost=5, h=2, f=7
+  State (0, 3): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (1, 3), (0, 3)], Cost=7, h=4, f=11
+  State (1, 4): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (1, 3), (1, 4)], Cost=7, h=4, f=11
+Selected Beam States (k=2): [(3, 2), (0, 3)]
+
+--- Iteration 6 ---
+Candidate Successors:
+  State (3, 3): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (3, 2), (3, 3)], Cost=6, h=1, f=7
+  State (0, 4): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (1, 3), (0, 3), (0, 4)], Cost=10, h=5, f=15
+Selected Beam States (k=2): [(3, 3), (0, 4)]
+
+--- Iteration 7 ---
+Candidate Successors:
+  State (4, 3): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (2, 2), (3, 2), (3, 3), (4, 3)], Cost=7, h=0, f=7
+  State (1, 4): Path=[(0, 0), (0, 1), (1, 1), (1, 2), (1, 3), (0, 3), (0, 4), (1, 4)], Cost=11, h=4, f=15
+Selected Beam States (k=2): [(4, 3), (1, 4)]
+
+
+--- Goal Reached! ---
+Final Path from Start to Goal:
+(0, 0) → (0, 1) → (1, 1) → (1, 2) → (2, 2) → (3, 2) → (3, 3) → (4, 3)
+
+Cost Calculation:
+7 normal moves: 7
+0 crowded cells penalty: 0
+Total Traversal Cost = 7 units
+Total Number of Moves = 7
