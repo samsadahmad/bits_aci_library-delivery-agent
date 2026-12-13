@@ -1,0 +1,7 @@
+Start: (0,0)
+Goal: (4,3)
+S . X . C
+X . . C .
+. C . X C
+. X . . X
+X . X G .
