@@ -69,9 +69,10 @@ class GridMap:
         self.cols = len(raw_grid[0]) if self.rows > 0 else 0
         self.start = None
         self.goal = None
-        self._validate_and_initialize()
+        self.validate_and_initialize()
 
-    def _validate_and_initialize(self):
+    # validate_and_initialize checks for grid consistency and locates Start and Goal positions.
+    def validate_and_initialize(self):
         """Validates grid constraints and dynamically locates Start and Goal states."""
         if self.rows == 0 or self.cols == 0:
             raise ValueError("Grid is empty. Supply at least one row.")
@@ -101,9 +102,11 @@ class GridMap:
         if goals_found != 1:
             raise ValueError(f"Expected exactly one Goal (G), found {goals_found}.")
 
+    # is_within_bounds checks if a given row and column are within the grid boundaries.
     def is_within_bounds(self, r, c):
         return 0 <= r < self.rows and 0 <= c < self.cols
 
+    # get_value retrieves the symbol at a specific grid position.
     def get_value(self, r, c):
         return self.grid[r][c]
 
@@ -120,8 +123,12 @@ class BeamSearchSolver:
         self.map = grid_map
         self.k = beam_width
 
+    # search implements the core beam search algorithm, maintaining a beam of k best nodes at each iteration.
     def search(self, emit=print):
-        """Record parents only when selected, so discarded cells may reappear."""
+        """Search for the goal using beam search.
+        Arguments:
+            emit: a callable to log messages (default: print)       
+        """
         start, goal = self.map.start, self.map.goal
         parent = {start: None}
         beam = [SearchNode(start, h_cost=CoordinateMath.manhattan_distance(start, goal))]
@@ -172,6 +179,7 @@ class BeamSearchSolver:
             iteration += 1
         return None
 
+    # solve executes the search and emits a detailed trace of the process, returning the goal node or None if not found.
     def solve(self, emit=print):
         """Display the complete trace and return the goal node, or None on failure."""
         emit(f"Start: {format_cell(self.map.start)}")
@@ -187,6 +195,12 @@ class FileIOBeamSearchSolver(BeamSearchSolver):
     """Write the same trace to the output file and console."""
 
     def solve_to_file(self, output_filepath):
+        """Run the solver and write the trace to a file.
+        arguments:
+            output_filepath: path to the output file (str or Path)
+        returns:
+            the goal node if found, or None on failure
+        """
         lines = []
         result = self.solve(lines.append)
         report = "\n".join(lines)
@@ -197,13 +211,19 @@ class FileIOBeamSearchSolver(BeamSearchSolver):
             print(report.replace("→", "->"))
         return result
 
-
+# format_cell formats a grid cell's coordinates for display.
 def format_cell(cell):
     return f"({cell[0]},{cell[1]})"
 
-
+# summarize computes the total cost of the path, accounting for moves and penalties for crowded cells.
 def summarize(grid, path):
-    """Count each move once and add the surcharge only for crowded entries."""
+    """Count each move once and add the surcharge only for crowded entries.
+    Arguments:
+        grid: the 2D list of grid symbols
+        path: the list of coordinates representing the path
+    Returns:
+        a list of strings summarizing the path and its cost
+    """
     if not path:
         return ["Search failed: the beam was exhausted before reaching the goal."]
     moves = len(path) - 1
@@ -224,9 +244,16 @@ def summarize(grid, path):
         f"Total Traversal Cost = {total} {unit}",
     ]
 
-
+# parse_grid reads the grid from a string, validates it, and returns a GridMap object.
 def parse_grid(text):
-    """Read grid rows and optional Start/Goal declarations, in any order."""
+    """Read grid rows and optional Start/Goal declarations, in any order.
+    Arguments:
+        text: the string content of the grid file
+    Returns:
+        a GridMap object with validated rows and located Start/Goal positions
+    Raises:
+        ValueError: if the grid is malformed or declarations are inconsistent
+    """
     rows, declared = [], {}
     # In the original fixed-width format, literal spaces are ordinary cells.
     # A dot or a coordinate header selects the report's tokenized format.
@@ -265,9 +292,15 @@ def parse_grid(text):
             raise ValueError(f"{label} declaration disagrees with the grid.")
     return grid
 
-
+# load_grid_from_file reads the grid from a file, validates it, and returns a GridMap object.
 def load_grid_from_file(filepath):
-    """Return validated rows for callers of the original file loader."""
+    """Return validated rows for callers of the original file loader.
+    Arguments:
+        filepath: path to the input file (str or Path)
+    Returns:
+        a GridMap object with validated rows and located Start/Goal positions
+    Raises:
+        ValueError: if the grid is malformed or declarations are inconsistent"""
     return parse_grid(Path(filepath).read_text(encoding="utf-8-sig")).grid
 
 
